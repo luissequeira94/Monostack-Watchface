@@ -1,0 +1,23 @@
+# Build & APK outputs
+build/
+*.apk
+*.aab
+*.ap_
+*.idsig
+*.keystore
+*.jks
+
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.uv/
+
+# Editors & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
