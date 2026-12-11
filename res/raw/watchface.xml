@@ -6,55 +6,32 @@
 
     <UserConfigurations>
         <ColorConfiguration id="themeColor" displayName="theme_color_title" defaultValue="0">
-            <ColorOption id="0" displayName="theme_dusk" colors="#ffc4a7e7 #ff191724 #ffe0def4 #ff26233a #ff908caa #ff6e6a86 #ff524f67 #ff403d52 #ffebbcba #ff9ccfd8 #ffeb6f92 #fff6c177" />
-            <ColorOption id="1" displayName="theme_moonlight" colors="#ffc4a7e7 #ff232136 #ffe0def4 #ff393552 #ff908caa #ff6e6a86 #ff56526e #ff44415a #ffea9a97 #ff9ccfd8 #ffeb6f92 #fff6c177" />
+            <ColorOption id="0" displayName="theme_dusk" colors="#ffc4a7e7 #ff000000 #ffe0def4 #ff26233a #ff908caa #ff6e6a86 #ff524f67 #ff403d52 #ffebbcba #ff9ccfd8 #ffeb6f92 #fff6c177" />
+            <ColorOption id="1" displayName="theme_moonlight" colors="#ffc4a7e7 #ff000000 #ffe0def4 #ff393552 #ff908caa #ff6e6a86 #ff56526e #ff44415a #ffea9a97 #ff9ccfd8 #ffeb6f92 #fff6c177" />
             <ColorOption id="2" displayName="theme_daylight" colors="#ff907aa9 #fffaf4ed #ff575279 #ffdfdad9 #ff797593 #ff9893a5 #ffcecacd #ffdfdad9 #ffd7827e #ff56949f #ffb4637a #ffea9d34" />
             <ColorOption id="3" displayName="theme_oled_black" colors="#ffc4a7e7 #ff000000 #ffffffff #ff1f1f29 #ff9a96b0 #ff6b6780 #ff4c495e #ff333140 #ffebbcba #ff9ccfd8 #ffeb6f92 #fff6c177" />
-            <ColorOption id="4" displayName="theme_nord" colors="#ff88c0d0 #ff2e3440 #ffeceff4 #ff3b4252 #ffd8dee9 #ff616e88 #ff4c566a #ff434c5e #ffa3be8c #ff81a1c1 #ffbf616a #ffebcb8b" />
-            <ColorOption id="5" displayName="theme_gruvbox" colors="#fffe8019 #ff1d2021 #ffebdbb2 #ff3c3836 #ffbdae93 #ff928374 #ff665c54 #ff504945 #ffb8bb26 #ff83a598 #fffb4934 #fffabd2f" />
-            <ColorOption id="6" displayName="theme_tokyo_night" colors="#ff7aa2f7 #ff1a1b26 #ffc0caf5 #ff292e42 #ff9aa5ce #ff565f89 #ff414868 #ff32374f #ff9ece6a #ff7dcfff #fff7768e #ffe0af68" />
-            <ColorOption id="7" displayName="theme_dracula" colors="#ffbd93f9 #ff282a36 #fff8f8f2 #ff44475a #ffbfc7e0 #ff6272a4 #ff52566e #ff3e4154 #ff50fa7b #ff8be9fd #ffff5555 #ffffb86c" />
+            <ColorOption id="4" displayName="theme_nord" colors="#ff88c0d0 #ff000000 #ffeceff4 #ff3b4252 #ffd8dee9 #ff616e88 #ff4c566a #ff434c5e #ffa3be8c #ff81a1c1 #ffbf616a #ffebcb8b" />
+            <ColorOption id="5" displayName="theme_gruvbox" colors="#fffe8019 #ff000000 #ffebdbb2 #ff3c3836 #ffbdae93 #ff928374 #ff665c54 #ff504945 #ffb8bb26 #ff83a598 #fffb4934 #fffabd2f" />
+            <ColorOption id="6" displayName="theme_tokyo_night" colors="#ff7aa2f7 #ff000000 #ffc0caf5 #ff292e42 #ff9aa5ce #ff565f89 #ff414868 #ff32374f #ff9ece6a #ff7dcfff #fff7768e #ffe0af68" />
+            <ColorOption id="7" displayName="theme_dracula" colors="#ffbd93f9 #ff000000 #fff8f8f2 #ff44475a #ffbfc7e0 #ff6272a4 #ff52566e #ff3e4154 #ff50fa7b #ff8be9fd #ffff5555 #ffffb86c" />
             <ColorOption id="8" displayName="theme_monochrome" colors="#ffa1a1aa #ff000000 #fffafafa #ff27272a #ffa1a1aa #ff71717a #ff52525b #ff3f3f46 #ffe4e4e7 #ffd4d4d8 #ffd4d4d8 #fff4f4f5" />
-            <ColorOption id="9" displayName="theme_catppuccin" colors="#ffcba6f7 #ff1e1e2e #ffcdd6f4 #ff313244 #ffa6adc8 #ff6c7086 #ff585b70 #ff45475a #fffab387 #ff89dceb #fff38ba8 #fff9e2af" />
-            <ColorOption id="10" displayName="theme_solarized" colors="#ff2aa198 #ff002b36 #ffeee8d5 #ff073642 #ff93a1a1 #ff657b83 #ff586e75 #ff0d424f #ff859900 #ff268bd2 #ffd33682 #ffb58900" />
-            <ColorOption id="11" displayName="theme_everforest" colors="#ffa7c080 #ff272e33 #ffd3c6aa #ff374145 #ff9da9a0 #ff7a8478 #ff56635f #ff414b50 #ffe69875 #ff83c092 #ffe67e80 #ffdbbc7f" />
-            <ColorOption id="12" displayName="theme_kanagawa" colors="#ff7e9cd8 #ff1f1f28 #ffdcd7ba #ff363646 #ff9cabca #ff727169 #ff54546d #ff3c3c4f #ff98bb6c #ff7fb4ca #ffe46876 #ffe6c384" />
-            <ColorOption id="13" displayName="theme_cyberpunk" colors="#ffff2a85 #ff090a14 #fff0f4ff #ff1d2038 #ff8b94c7 #ff586194 #ff3d4470 #ff282d4d #ff39ff14 #ff00f0ff #ffff2a85 #fffcee09" />
+            <ColorOption id="9" displayName="theme_catppuccin" colors="#ffcba6f7 #ff000000 #ffcdd6f4 #ff313244 #ffa6adc8 #ff6c7086 #ff585b70 #ff45475a #fffab387 #ff89dceb #fff38ba8 #fff9e2af" />
+            <ColorOption id="10" displayName="theme_solarized" colors="#ff2aa198 #ff000000 #ffeee8d5 #ff073642 #ff93a1a1 #ff657b83 #ff586e75 #ff0d424f #ff859900 #ff268bd2 #ffd33682 #ffb58900" />
+            <ColorOption id="11" displayName="theme_everforest" colors="#ffa7c080 #ff000000 #ffd3c6aa #ff374145 #ff9da9a0 #ff7a8478 #ff56635f #ff414b50 #ffe69875 #ff83c092 #ffe67e80 #ffdbbc7f" />
+            <ColorOption id="12" displayName="theme_kanagawa" colors="#ff7e9cd8 #ff000000 #ffdcd7ba #ff363646 #ff9cabca #ff727169 #ff54546d #ff3c3c4f #ff98bb6c #ff7fb4ca #ffe46876 #ffe6c384" />
+            <ColorOption id="13" displayName="theme_cyberpunk" colors="#ffff2a85 #ff000000 #fff0f4ff #ff1d2038 #ff8b94c7 #ff586194 #ff3d4470 #ff282d4d #ff39ff14 #ff00f0ff #ffff2a85 #fffcee09" />
         </ColorConfiguration>
+        <BooleanConfiguration id="showSeconds" displayName="config_show_seconds" defaultValue="FALSE" />
+        <BooleanConfiguration id="minimalAod" displayName="config_minimal_aod" defaultValue="TRUE" />
     </UserConfigurations>
 
     <Scene backgroundColor="#ff000000">
-        <!-- Configurable base fill + neutral radial sheen; dropped in ambient so AOD stays black -->
+        <!-- Configurable base fill (pure #ff000000 for dark themes, dropped in ambient so AOD stays black) -->
         <PartDraw x="0" y="0" width="450" height="450">
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <Rectangle x="0" y="0" width="450" height="450">
                 <Fill color="[CONFIGURATION.themeColor.1]" />
             </Rectangle>
-        </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Rectangle x="0" y="0" width="450" height="450">
-                <Fill color="#00000000">
-                    <RadialGradient centerX="225" centerY="205" radius="250" colors="#10ffffff #00ffffff" positions="0 1" />
-                </Fill>
-            </Rectangle>
-        </PartDraw>
-
-        <!-- Static bezel gauge tracks -->
-        <PartDraw x="0" y="0" width="450" height="450">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Arc centerX="225" centerY="225" width="426" height="426" startAngle="282" endAngle="340">
-                <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
-            </Arc>
-            <Arc centerX="225" centerY="225" width="426" height="426" startAngle="20" endAngle="78">
-                <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
-            </Arc>
-            <Arc centerX="225" centerY="225" width="426" height="426" startAngle="200" endAngle="258">
-                <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
-            </Arc>
-            <Arc centerX="225" centerY="225" width="426" height="426" startAngle="102" endAngle="160">
-                <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
-            </Arc>
         </PartDraw>
 
         <PartDraw x="0" y="0" width="450" height="450">
@@ -130,23 +107,27 @@
             <Ellipse x="203.1" y="30.5" width="3.2" height="3.2"><Fill color="[CONFIGURATION.themeColor.7]" /></Ellipse>
         </PartDraw>
 
-        <!-- Seconds: an accent dot stepping around the minute track -->
-        <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" angle="0">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <Transform target="angle" value="[SECOND] * 6" />
-            <Ellipse x="220.5" y="26.5" width="9" height="9"><Fill color="[CONFIGURATION.themeColor.0]" /></Ellipse>
-        </PartDraw>
+        <!-- Optional seconds dot: native ticking SecondHand (off by default to prevent 1 Hz wakeups) -->
+        <BooleanConfiguration id="showSeconds">
+            <BooleanOption id="TRUE">
+                <AnalogClock x="0" y="0" width="450" height="450">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <SecondHand resource="second_dot" x="219" y="25" width="12" height="200" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.themeColor.0]">
+                        <Tick />
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                    </SecondHand>
+                </AnalogClock>
+            </BooleanOption>
+            <BooleanOption id="FALSE" />
+        </BooleanConfiguration>
 
         <!-- Hours over minutes -->
-        <DigitalClock x="0" y="73" width="450" height="160">
-            <Variant mode="AMBIENT" target="alpha" value="175" />
+        <DigitalClock x="0" y="73" width="450" height="298">
+            <Variant mode="AMBIENT" target="alpha" value="115" />
             <TimeText x="0" y="0" width="450" height="160" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
                 <Font family="dial_mono" size="156" color="[CONFIGURATION.themeColor.2]" />
             </TimeText>
-        </DigitalClock>
-        <DigitalClock x="0" y="211" width="450" height="160">
-            <Variant mode="AMBIENT" target="alpha" value="175" />
-            <TimeText x="0" y="0" width="450" height="160" format="mm" align="CENTER">
+            <TimeText x="0" y="138" width="450" height="160" format="mm" align="CENTER">
                 <Font family="dial_mono" size="156" color="[CONFIGURATION.themeColor.0]" />
             </TimeText>
         </DigitalClock>
@@ -156,9 +137,12 @@
             <BoundingBox x="0" y="0" width="152" height="174" />
             <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" />
             <Complication type="RANGED_VALUE">
-                <PartDraw x="-8" y="-18" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="174">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="340" endAngle="340">
+                    <Arc centerX="217" centerY="207" width="426" height="426" startAngle="282" endAngle="340">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="217" centerY="207" width="426" height="426" startAngle="340" endAngle="340">
                         <Transform target="startAngle" value="340 - 58 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) * 1.0 / (([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.8]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -183,16 +167,19 @@
                     </Default>
                 </Condition>
                 <PartText x="32" y="125" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.8]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="GOAL_PROGRESS">
-                <PartDraw x="-8" y="-18" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="174">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="340" endAngle="340">
+                    <Arc centerX="217" centerY="207" width="426" height="426" startAngle="282" endAngle="340">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="217" centerY="207" width="426" height="426" startAngle="340" endAngle="340">
                         <Transform target="startAngle" value="340 - 58 * clamp(([COMPLICATION.GOAL_PROGRESS_VALUE] * 1.0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.8]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -217,7 +204,7 @@
                     </Default>
                 </Condition>
                 <PartText x="32" y="125" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.8]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -244,7 +231,7 @@
                     </Default>
                 </Condition>
                 <PartText x="32" y="125" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.8]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -252,13 +239,13 @@
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
                 <PartImage x="71" y="116" width="42" height="42" tintColor="[CONFIGURATION.themeColor.8]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <PartImage x="71" y="116" width="42" height="42">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.SMALL_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -268,9 +255,12 @@
             <BoundingBox x="0" y="0" width="152" height="174" />
             <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="GOAL_PROGRESS" />
             <Complication type="RANGED_VALUE">
-                <PartDraw x="-290" y="-18" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="174">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="20" endAngle="20">
+                    <Arc centerX="-65" centerY="207" width="426" height="426" startAngle="20" endAngle="78">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="-65" centerY="207" width="426" height="426" startAngle="20" endAngle="20">
                         <Transform target="endAngle" value="20 + 58 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) * 1.0 / (([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.9]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -295,16 +285,19 @@
                     </Default>
                 </Condition>
                 <PartText x="0" y="125" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.9]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="GOAL_PROGRESS">
-                <PartDraw x="-290" y="-18" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="174">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="20" endAngle="20">
+                    <Arc centerX="-65" centerY="207" width="426" height="426" startAngle="20" endAngle="78">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="-65" centerY="207" width="426" height="426" startAngle="20" endAngle="20">
                         <Transform target="endAngle" value="20 + 58 * clamp(([COMPLICATION.GOAL_PROGRESS_VALUE] * 1.0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.9]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -329,7 +322,7 @@
                     </Default>
                 </Condition>
                 <PartText x="0" y="125" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.9]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -356,7 +349,7 @@
                     </Default>
                 </Condition>
                 <PartText x="0" y="125" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.9]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -364,13 +357,13 @@
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
                 <PartImage x="39" y="116" width="42" height="42" tintColor="[CONFIGURATION.themeColor.9]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <PartImage x="39" y="116" width="42" height="42">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.SMALL_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -380,9 +373,12 @@
             <BoundingBox x="0" y="0" width="152" height="188" />
             <DefaultProviderPolicy defaultSystemProvider="HEART_RATE" defaultSystemProviderType="SHORT_TEXT" />
             <Complication type="RANGED_VALUE">
-                <PartDraw x="-8" y="-244" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="188">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="200" endAngle="200">
+                    <Arc centerX="217" centerY="-19" width="426" height="426" startAngle="200" endAngle="258">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="217" centerY="-19" width="426" height="426" startAngle="200" endAngle="200">
                         <Transform target="endAngle" value="200 + 58 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) * 1.0 / (([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.10]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -407,16 +403,19 @@
                     </Default>
                 </Condition>
                 <PartText x="32" y="3" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.10]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="GOAL_PROGRESS">
-                <PartDraw x="-8" y="-244" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="188">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="200" endAngle="200">
+                    <Arc centerX="217" centerY="-19" width="426" height="426" startAngle="200" endAngle="258">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="217" centerY="-19" width="426" height="426" startAngle="200" endAngle="200">
                         <Transform target="endAngle" value="200 + 58 * clamp(([COMPLICATION.GOAL_PROGRESS_VALUE] * 1.0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.10]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -441,7 +440,7 @@
                     </Default>
                 </Condition>
                 <PartText x="32" y="3" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.10]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -468,7 +467,7 @@
                     </Default>
                 </Condition>
                 <PartText x="32" y="3" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.10]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -476,13 +475,13 @@
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
                 <PartImage x="71" y="24" width="42" height="42" tintColor="[CONFIGURATION.themeColor.10]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <PartImage x="71" y="24" width="42" height="42">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.SMALL_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -492,9 +491,12 @@
             <BoundingBox x="0" y="0" width="152" height="188" />
             <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT" />
             <Complication type="RANGED_VALUE">
-                <PartDraw x="-290" y="-244" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="188">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="160" endAngle="160">
+                    <Arc centerX="-65" centerY="-19" width="426" height="426" startAngle="102" endAngle="160">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="-65" centerY="-19" width="426" height="426" startAngle="160" endAngle="160">
                         <Transform target="startAngle" value="160 - 58 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) * 1.0 / (([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) > 0 ? ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.11]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -519,16 +521,19 @@
                     </Default>
                 </Condition>
                 <PartText x="0" y="3" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.11]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="GOAL_PROGRESS">
-                <PartDraw x="-290" y="-244" width="450" height="450">
+                <PartDraw x="0" y="0" width="152" height="188">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="225" centerY="225" width="426" height="426" startAngle="160" endAngle="160">
+                    <Arc centerX="-65" centerY="-19" width="426" height="426" startAngle="102" endAngle="160">
+                        <Stroke color="[CONFIGURATION.themeColor.3]" thickness="7" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="-65" centerY="-19" width="426" height="426" startAngle="160" endAngle="160">
                         <Transform target="startAngle" value="160 - 58 * clamp(([COMPLICATION.GOAL_PROGRESS_VALUE] * 1.0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] > 0 ? [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] : 1.0), 0, 1)" />
                         <Stroke color="[CONFIGURATION.themeColor.11]" thickness="7" cap="ROUND" />
                     </Arc>
@@ -553,7 +558,7 @@
                     </Default>
                 </Condition>
                 <PartText x="0" y="3" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.11]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -580,7 +585,7 @@
                     </Default>
                 </Condition>
                 <PartText x="0" y="3" width="120" height="46">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Text align="CENTER" ellipsis="true">
                         <Font family="dial_mono" size="32" color="[CONFIGURATION.themeColor.11]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font>
                     </Text>
@@ -588,35 +593,53 @@
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
                 <PartImage x="39" y="24" width="42" height="42" tintColor="[CONFIGURATION.themeColor.11]">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <PartImage x="39" y="24" width="42" height="42">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.SMALL_IMAGE]" />
                 </PartImage>
             </Complication>
             <Complication type="EMPTY" />
         </ComplicationSlot>
 
-        <!-- Date at the top, between the minute track and the hours -->
-        <PartText x="0" y="46" width="450" height="32">
-            <Variant mode="AMBIENT" target="alpha" value="140" />
-            <Text align="CENTER">
-                <Font family="dial_mono" size="24" color="[CONFIGURATION.themeColor.4]"><Template>%s %s<Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template></Font>
-            </Text>
-            <Launch target="CALENDAR" />
-        </PartText>
-
-        <!-- Full weekday at the bottom -->
-        <PartText x="120" y="354" width="210" height="40">
-            <Variant mode="AMBIENT" target="alpha" value="140" />
-            <Text align="CENTER" ellipsis="true">
-                <Font family="dial_mono" size="30" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="[DAY_OF_WEEK_F]" /></Template></Font>
-            </Text>
-            <Launch target="CALENDAR" />
-        </PartText>
+        <!-- Date and weekday, optionally hidden in AOD for minimal OPR -->
+        <BooleanConfiguration id="minimalAod">
+            <BooleanOption id="TRUE">
+                <PartText x="160" y="46" width="130" height="32">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="true">
+                        <Font family="dial_mono" size="24" color="[CONFIGURATION.themeColor.4]"><Template>%s %s<Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template></Font>
+                    </Text>
+                    <Launch target="CALENDAR" />
+                </PartText>
+                <PartText x="120" y="354" width="210" height="40">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <Text align="CENTER" ellipsis="true">
+                        <Font family="dial_mono" size="30" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="[DAY_OF_WEEK_F]" /></Template></Font>
+                    </Text>
+                    <Launch target="CALENDAR" />
+                </PartText>
+            </BooleanOption>
+            <BooleanOption id="FALSE">
+                <PartText x="160" y="46" width="130" height="32">
+                    <Variant mode="AMBIENT" target="alpha" value="95" />
+                    <Text align="CENTER" ellipsis="true">
+                        <Font family="dial_mono" size="24" color="[CONFIGURATION.themeColor.4]"><Template>%s %s<Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template></Font>
+                    </Text>
+                    <Launch target="CALENDAR" />
+                </PartText>
+                <PartText x="120" y="354" width="210" height="40">
+                    <Variant mode="AMBIENT" target="alpha" value="95" />
+                    <Text align="CENTER" ellipsis="true">
+                        <Font family="dial_mono" size="30" color="[CONFIGURATION.themeColor.4]"><Template>%s<Parameter expression="[DAY_OF_WEEK_F]" /></Template></Font>
+                    </Text>
+                    <Launch target="CALENDAR" />
+                </PartText>
+            </BooleanOption>
+        </BooleanConfiguration>
     </Scene>
 </WatchFace>

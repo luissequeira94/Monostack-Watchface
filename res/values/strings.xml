@@ -16,6 +16,8 @@
     <string name="theme_everforest">Everforest</string>
     <string name="theme_kanagawa">Kanagawa</string>
     <string name="theme_cyberpunk">Cyberpunk</string>
+    <string name="config_show_seconds">Seconds dot</string>
+    <string name="config_minimal_aod">Minimal always-on</string>
     <string name="comp_top_left">Top left</string>
     <string name="comp_top_right">Top right</string>
     <string name="comp_bottom_left">Bottom left</string>

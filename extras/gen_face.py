@@ -6,7 +6,9 @@ surrounded by a 60-dot minute track with an accent seconds dot, stacked hours ov
 minutes, date at the top, and weekday at the bottom.
 """
 import math
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 C = 225  # canvas center (450x450)
@@ -30,20 +32,20 @@ SLOT4   = "[CONFIGURATION.themeColor.11]"
 # Full 12-slot color schemes:
 # (id, string_res_name, "accent base text overlay subtle muted hl_high hl_med slot1 slot2 slot3 slot4")
 THEMES = [
-    ("0",  "theme_dusk",        "#ffc4a7e7 #ff191724 #ffe0def4 #ff26233a #ff908caa #ff6e6a86 #ff524f67 #ff403d52 #ffebbcba #ff9ccfd8 #ffeb6f92 #fff6c177"),
-    ("1",  "theme_moonlight",   "#ffc4a7e7 #ff232136 #ffe0def4 #ff393552 #ff908caa #ff6e6a86 #ff56526e #ff44415a #ffea9a97 #ff9ccfd8 #ffeb6f92 #fff6c177"),
+    ("0",  "theme_dusk",        "#ffc4a7e7 #ff000000 #ffe0def4 #ff26233a #ff908caa #ff6e6a86 #ff524f67 #ff403d52 #ffebbcba #ff9ccfd8 #ffeb6f92 #fff6c177"),
+    ("1",  "theme_moonlight",   "#ffc4a7e7 #ff000000 #ffe0def4 #ff393552 #ff908caa #ff6e6a86 #ff56526e #ff44415a #ffea9a97 #ff9ccfd8 #ffeb6f92 #fff6c177"),
     ("2",  "theme_daylight",    "#ff907aa9 #fffaf4ed #ff575279 #ffdfdad9 #ff797593 #ff9893a5 #ffcecacd #ffdfdad9 #ffd7827e #ff56949f #ffb4637a #ffea9d34"),
     ("3",  "theme_oled_black",  "#ffc4a7e7 #ff000000 #ffffffff #ff1f1f29 #ff9a96b0 #ff6b6780 #ff4c495e #ff333140 #ffebbcba #ff9ccfd8 #ffeb6f92 #fff6c177"),
-    ("4",  "theme_nord",        "#ff88c0d0 #ff2e3440 #ffeceff4 #ff3b4252 #ffd8dee9 #ff616e88 #ff4c566a #ff434c5e #ffa3be8c #ff81a1c1 #ffbf616a #ffebcb8b"),
-    ("5",  "theme_gruvbox",     "#fffe8019 #ff1d2021 #ffebdbb2 #ff3c3836 #ffbdae93 #ff928374 #ff665c54 #ff504945 #ffb8bb26 #ff83a598 #fffb4934 #fffabd2f"),
-    ("6",  "theme_tokyo_night", "#ff7aa2f7 #ff1a1b26 #ffc0caf5 #ff292e42 #ff9aa5ce #ff565f89 #ff414868 #ff32374f #ff9ece6a #ff7dcfff #fff7768e #ffe0af68"),
-    ("7",  "theme_dracula",     "#ffbd93f9 #ff282a36 #fff8f8f2 #ff44475a #ffbfc7e0 #ff6272a4 #ff52566e #ff3e4154 #ff50fa7b #ff8be9fd #ffff5555 #ffffb86c"),
+    ("4",  "theme_nord",        "#ff88c0d0 #ff000000 #ffeceff4 #ff3b4252 #ffd8dee9 #ff616e88 #ff4c566a #ff434c5e #ffa3be8c #ff81a1c1 #ffbf616a #ffebcb8b"),
+    ("5",  "theme_gruvbox",     "#fffe8019 #ff000000 #ffebdbb2 #ff3c3836 #ffbdae93 #ff928374 #ff665c54 #ff504945 #ffb8bb26 #ff83a598 #fffb4934 #fffabd2f"),
+    ("6",  "theme_tokyo_night", "#ff7aa2f7 #ff000000 #ffc0caf5 #ff292e42 #ff9aa5ce #ff565f89 #ff414868 #ff32374f #ff9ece6a #ff7dcfff #fff7768e #ffe0af68"),
+    ("7",  "theme_dracula",     "#ffbd93f9 #ff000000 #fff8f8f2 #ff44475a #ffbfc7e0 #ff6272a4 #ff52566e #ff3e4154 #ff50fa7b #ff8be9fd #ffff5555 #ffffb86c"),
     ("8",  "theme_monochrome",  "#ffa1a1aa #ff000000 #fffafafa #ff27272a #ffa1a1aa #ff71717a #ff52525b #ff3f3f46 #ffe4e4e7 #ffd4d4d8 #ffd4d4d8 #fff4f4f5"),
-    ("9",  "theme_catppuccin",  "#ffcba6f7 #ff1e1e2e #ffcdd6f4 #ff313244 #ffa6adc8 #ff6c7086 #ff585b70 #ff45475a #fffab387 #ff89dceb #fff38ba8 #fff9e2af"),
-    ("10", "theme_solarized",   "#ff2aa198 #ff002b36 #ffeee8d5 #ff073642 #ff93a1a1 #ff657b83 #ff586e75 #ff0d424f #ff859900 #ff268bd2 #ffd33682 #ffb58900"),
-    ("11", "theme_everforest",  "#ffa7c080 #ff272e33 #ffd3c6aa #ff374145 #ff9da9a0 #ff7a8478 #ff56635f #ff414b50 #ffe69875 #ff83c092 #ffe67e80 #ffdbbc7f"),
-    ("12", "theme_kanagawa",    "#ff7e9cd8 #ff1f1f28 #ffdcd7ba #ff363646 #ff9cabca #ff727169 #ff54546d #ff3c3c4f #ff98bb6c #ff7fb4ca #ffe46876 #ffe6c384"),
-    ("13", "theme_cyberpunk",   "#ffff2a85 #ff090a14 #fff0f4ff #ff1d2038 #ff8b94c7 #ff586194 #ff3d4470 #ff282d4d #ff39ff14 #ff00f0ff #ffff2a85 #fffcee09"),
+    ("9",  "theme_catppuccin",  "#ffcba6f7 #ff000000 #ffcdd6f4 #ff313244 #ffa6adc8 #ff6c7086 #ff585b70 #ff45475a #fffab387 #ff89dceb #fff38ba8 #fff9e2af"),
+    ("10", "theme_solarized",   "#ff2aa198 #ff000000 #ffeee8d5 #ff073642 #ff93a1a1 #ff657b83 #ff586e75 #ff0d424f #ff859900 #ff268bd2 #ffd33682 #ffb58900"),
+    ("11", "theme_everforest",  "#ffa7c080 #ff000000 #ffd3c6aa #ff374145 #ff9da9a0 #ff7a8478 #ff56635f #ff414b50 #ffe69875 #ff83c092 #ffe67e80 #ffdbbc7f"),
+    ("12", "theme_kanagawa",    "#ff7e9cd8 #ff000000 #ffdcd7ba #ff363646 #ff9cabca #ff727169 #ff54546d #ff3c3c4f #ff98bb6c #ff7fb4ca #ffe46876 #ffe6c384"),
+    ("13", "theme_cyberpunk",   "#ffff2a85 #ff000000 #fff0f4ff #ff1d2038 #ff8b94c7 #ff586194 #ff3d4470 #ff282d4d #ff39ff14 #ff00f0ff #ffff2a85 #fffcee09"),
 ]
 
 # Gauges: 58 degree arcs; 40 degree gaps at 12 and 6 (6 clears the status pill), 24 at 3 and 9
@@ -65,36 +67,51 @@ out = []
 w = out.append
 
 
+def write_second_dot_png(path):
+    """Write a 12x200 RGBA PNG for the native SecondHand dot (radius 4.5 at top center)."""
+    w_img, h_img = 12, 200
+    rows = []
+    for y in range(h_img):
+        row = bytearray([0])  # filter type 0
+        for x in range(w_img):
+            d = math.hypot(x + 0.5 - 6.0, y + 0.5 - 6.0)
+            alpha = round(max(0.0, min(1.0, 4.5 + 0.5 - d)) * 255)
+            row.extend((255, 255, 255, alpha) if alpha else (0, 0, 0, 0))
+        rows.append(bytes(row))
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", w_img, h_img, 8, 6, 0, 0, 0)
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(b"".join(rows), 9))
+        + chunk(b"IEND", b"")
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or path.read_bytes() != png:
+        path.write_bytes(png)
+
+
 def interactive_only(indent_n):
     return f'{" " * indent_n}<Variant mode="AMBIENT" target="alpha" value="0" />'
 
 
-def gauge_tracks():
-    """Shared static PartDraw for all four bezel gauge tracks, colored by themeColor.3."""
-    arcs = []
-    for _, _, _, _, _, _, _, _, _, anchor, grow_cw, _, _, _ in SLOTS:
-        start, end = (anchor, anchor + SPAN) if grow_cw else (anchor - SPAN, anchor)
-        arcs.append(
-            f'            <Arc centerX="{C}" centerY="{C}" width="{RING_D}" height="{RING_D}" startAngle="{start}" endAngle="{end}">\n'
-            f'                <Stroke color="{OVERLAY}" thickness="{RING_W}" cap="ROUND" />\n'
-            f'            </Arc>'
-        )
-    return f"""        <PartDraw x="0" y="0" width="450" height="450">
-{interactive_only(12)}
-{chr(10).join(arcs)}
-        </PartDraw>
-"""
-
-
-def slot_progress_arc(sx, sy, color, fraction, anchor, grow_cw):
-    """Bezel progress arc positioned in screen space via offset PartDraw inside a ComplicationSlot."""
+def slot_progress_arc(sx, sy, sw, sh, color, fraction, anchor, grow_cw):
+    """Bezel track + progress arc inside a slot-bounded PartDraw."""
+    start, end = (anchor, anchor + SPAN) if grow_cw else (anchor - SPAN, anchor)
     if grow_cw:
         transform = f'<Transform target="endAngle" value="{anchor} + {SPAN} * {fraction}" />'
     else:
         transform = f'<Transform target="startAngle" value="{anchor} - {SPAN} * {fraction}" />'
-    return f"""                <PartDraw x="{-sx}" y="{-sy}" width="450" height="450">
+    cx, cy = C - sx, C - sy
+    return f"""                <PartDraw x="0" y="0" width="{sw}" height="{sh}">
                     <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <Arc centerX="{C}" centerY="{C}" width="{RING_D}" height="{RING_D}" startAngle="{anchor}" endAngle="{anchor}">
+                    <Arc centerX="{cx}" centerY="{cy}" width="{RING_D}" height="{RING_D}" startAngle="{start}" endAngle="{end}">
+                        <Stroke color="{OVERLAY}" thickness="{RING_W}" cap="ROUND" />
+                    </Arc>
+                    <Arc centerX="{cx}" centerY="{cy}" width="{RING_D}" height="{RING_D}" startAngle="{anchor}" endAngle="{anchor}">
                         {transform}
                         <Stroke color="{color}" thickness="{RING_W}" cap="ROUND" />
                     </Arc>
@@ -140,7 +157,7 @@ def slot_icon_and_value(col_x, icon_on_top, color, slot_id):
 {text(col_x, title_y, 120, 30, 20, color, tmpl("%s", "[COMPLICATION.TITLE]"), ambient_alpha=0, ellipsis=True, indent_n=24).rstrip()}
                     </Default>
                 </Condition>
-{text(col_x, val_y, 120, 46, 32, color, tmpl("%s", "[COMPLICATION.TEXT]"), ambient_alpha=130, ellipsis=True, indent_n=16).rstrip()}
+{text(col_x, val_y, 120, 46, 32, color, tmpl("%s", "[COMPLICATION.TEXT]"), ambient_alpha=90, ellipsis=True, indent_n=16).rstrip()}
 """
 
 
@@ -155,11 +172,11 @@ def complication_slot(spec):
             <BoundingBox x="0" y="0" width="{sw}" height="{sh}" />
             <DefaultProviderPolicy defaultSystemProvider="{default_provider}" defaultSystemProviderType="{default_type}" />
             <Complication type="RANGED_VALUE">
-{slot_progress_arc(sx, sy, color, ranged_frac, anchor, grow_cw).rstrip()}
+{slot_progress_arc(sx, sy, sw, sh, color, ranged_frac, anchor, grow_cw).rstrip()}
 {body.rstrip()}
             </Complication>
             <Complication type="GOAL_PROGRESS">
-{slot_progress_arc(sx, sy, color, goal_frac, anchor, grow_cw).rstrip()}
+{slot_progress_arc(sx, sy, sw, sh, color, goal_frac, anchor, grow_cw).rstrip()}
 {body.rstrip()}
             </Complication>
             <Complication type="SHORT_TEXT">
@@ -167,13 +184,13 @@ def complication_slot(spec):
             </Complication>
             <Complication type="MONOCHROMATIC_IMAGE">
                 <PartImage x="{col_x + 39}" y="{img_y}" width="42" height="42" tintColor="{color}">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="90" />
                     <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
                 </PartImage>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <PartImage x="{col_x + 39}" y="{img_y}" width="42" height="42">
-                    <Variant mode="AMBIENT" target="alpha" value="130" />
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
                     <Image resource="[COMPLICATION.SMALL_IMAGE]" />
                 </PartImage>
             </Complication>
@@ -200,28 +217,19 @@ w(f"""<?xml version="1.0" encoding="utf-8"?>
         <ColorConfiguration id="themeColor" displayName="theme_color_title" defaultValue="0">
 {color_options}
         </ColorConfiguration>
+        <BooleanConfiguration id="showSeconds" displayName="config_show_seconds" defaultValue="FALSE" />
+        <BooleanConfiguration id="minimalAod" displayName="config_minimal_aod" defaultValue="TRUE" />
     </UserConfigurations>
 
     <Scene backgroundColor="#ff000000">
-        <!-- Configurable base fill + neutral radial sheen; dropped in ambient so AOD stays black -->
+        <!-- Configurable base fill (pure #ff000000 for dark themes, dropped in ambient so AOD stays black) -->
         <PartDraw x="0" y="0" width="450" height="450">
 {interactive_only(12)}
             <Rectangle x="0" y="0" width="450" height="450">
                 <Fill color="{BASE}" />
             </Rectangle>
         </PartDraw>
-        <PartDraw x="0" y="0" width="450" height="450">
-{interactive_only(12)}
-            <Rectangle x="0" y="0" width="450" height="450">
-                <Fill color="#00000000">
-                    <RadialGradient centerX="{C}" centerY="{C - 20}" radius="250" colors="#10ffffff #00ffffff" positions="0 1" />
-                </Fill>
-            </Rectangle>
-        </PartDraw>
-
-        <!-- Static bezel gauge tracks -->
 """)
-w(gauge_tracks())
 
 # Cardinal ticks in the gauge gaps (6 o'clock left clear for the status pill)
 ticks = []
@@ -249,23 +257,27 @@ w(f"""
 {chr(10).join(dots)}
         </PartDraw>
 
-        <!-- Seconds: an accent dot stepping around the minute track -->
-        <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5" angle="0">
-{interactive_only(12)}
-            <Transform target="angle" value="[SECOND] * 6" />
-            <Ellipse x="{C - 4.5}" y="{C - DOT_R - 4.5}" width="9" height="9"><Fill color="{ACCENT}" /></Ellipse>
-        </PartDraw>
+        <!-- Optional seconds dot: native ticking SecondHand (off by default to prevent 1 Hz wakeups) -->
+        <BooleanConfiguration id="showSeconds">
+            <BooleanOption id="TRUE">
+                <AnalogClock x="0" y="0" width="450" height="450">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <SecondHand resource="second_dot" x="219" y="25" width="12" height="200" pivotX="0.5" pivotY="1.0" tintColor="{ACCENT}">
+                        <Tick />
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                    </SecondHand>
+                </AnalogClock>
+            </BooleanOption>
+            <BooleanOption id="FALSE" />
+        </BooleanConfiguration>
 
         <!-- Hours over minutes -->
-        <DigitalClock x="0" y="{58 + TIME_Y}" width="450" height="160">
-            <Variant mode="AMBIENT" target="alpha" value="175" />
+        <DigitalClock x="0" y="{58 + TIME_Y}" width="450" height="298">
+            <Variant mode="AMBIENT" target="alpha" value="115" />
             <TimeText x="0" y="0" width="450" height="160" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
                 <Font family="{FONT_FAMILY}" size="156" color="{TEXT}" />
             </TimeText>
-        </DigitalClock>
-        <DigitalClock x="0" y="{196 + TIME_Y}" width="450" height="160">
-            <Variant mode="AMBIENT" target="alpha" value="175" />
-            <TimeText x="0" y="0" width="450" height="160" format="mm" align="CENTER">
+            <TimeText x="0" y="138" width="450" height="160" format="mm" align="CENTER">
                 <Font family="{FONT_FAMILY}" size="156" color="{ACCENT}" />
             </TimeText>
         </DigitalClock>
@@ -275,16 +287,22 @@ w(f"""
 for spec in SLOTS:
     w(complication_slot(spec))
 
-w("\n        <!-- Date at the top, between the minute track and the hours -->\n")
-w(text(0, 46, 450, 32, 24, SUBTLE,
-       '<Template>%s %s<Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template>',
-       ambient_alpha=140, launch="CALENDAR"))
-w("\n        <!-- Full weekday at the bottom -->\n")
-w(text(120, 354, 210, 40, 30, SUBTLE, tmpl("%s", "[DAY_OF_WEEK_F]"), ambient_alpha=140, ellipsis=True, launch="CALENDAR"))
+w("\n        <!-- Date and weekday, optionally hidden in AOD for minimal OPR -->\n")
+w('        <BooleanConfiguration id="minimalAod">\n')
+for opt_id, aod_alpha in (("TRUE", 0), ("FALSE", 95)):
+    w(f'            <BooleanOption id="{opt_id}">\n')
+    w(text(160, 46, 130, 32, 24, SUBTLE,
+           '<Template>%s %s<Parameter expression="[MONTH_S]" /><Parameter expression="[DAY]" /></Template>',
+           ambient_alpha=aod_alpha, ellipsis=True, launch="CALENDAR", indent_n=16))
+    w(text(120, 354, 210, 40, 30, SUBTLE, tmpl("%s", "[DAY_OF_WEEK_F]"),
+           ambient_alpha=aod_alpha, ellipsis=True, launch="CALENDAR", indent_n=16))
+    w('            </BooleanOption>\n')
+w('        </BooleanConfiguration>\n')
 w("""    </Scene>
 </WatchFace>
 """)
 
+write_second_dot_png(ROOT / "res" / "drawable" / "second_dot.png")
 out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "res" / "raw" / "watchface.xml"
 with open(out_path, "w", encoding="utf-8", newline="\n") as f:
     f.write("".join(out))

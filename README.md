@@ -11,16 +11,19 @@ companion app: just resources. Needs Wear OS 5 or later (Watch Face Format v2).
 ## Features
 
 - Stacked hours over minutes in Shure Tech Mono
-- 14 full color schemes in the watch face editor (Dusk, Moonlight, Daylight, OLED Black,
-  Nord, Gruvbox, Tokyo Night, Dracula, Monochrome, Catppuccin, Solarized, Everforest,
-  Kanagawa, Cyberpunk)
+- 14 color schemes in the watch face editor (all 13 dark themes use pure `#000000` OLED
+  black backgrounds with no background sheen; Daylight remains the light theme): Dusk,
+  Moonlight, Daylight, OLED Black, Nord, Gruvbox, Tokyo Night, Dracula, Monochrome,
+  Catppuccin, Solarized, Everforest, Kanagawa, Cyberpunk
 - Four customizable corner complication slots (`RANGED_VALUE`, `GOAL_PROGRESS`,
   `SHORT_TEXT`, `MONOCHROMATIC_IMAGE`, `SMALL_IMAGE`, `EMPTY`), each paired with a matching
-  bezel progress arc when given ranged or goal data (defaults: battery, steps, heart rate,
-  sunrise/sunset)
+  bezel progress arc and track only when given ranged or goal data (defaults: battery, steps,
+  heart rate, sunrise/sunset)
 - Calendar tap targets on date and weekday, plus native tap actions on each complication
-- 60-dot minute track with a stepping seconds dot and 6 o'clock clearance for the status pill
-- OLED-friendly always-on mode drops the background, gauges, and icons to black and dims the rest
+- 60-dot minute track with an optional native ticking seconds dot (**Seconds dot**, off by
+  default to avoid 1 Hz wakeups) and 6 o'clock clearance for the status pill
+- OLED-friendly always-on mode drops the background, gauges, and icons to black, dims the
+  digits and complication values, and hides date/weekday by default (**Minimal always-on**)
 
 ## Install & Deploy
 
@@ -51,8 +54,9 @@ adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
 ```
 
 Long-press the watch face → **Customize** (or open **Edit** in your phone's Wear OS
-companion app) to pick one of the 14 **Color scheme** presets or customize any of the four
-corner complication slots (**Top left**, **Top right**, **Bottom left**, **Bottom right**).
+companion app) to pick one of the 14 **Color scheme** presets, toggle **Seconds dot** or
+**Minimal always-on**, or customize any of the four corner complication slots (**Top left**,
+**Top right**, **Bottom left**, **Bottom right**).
 
 ## Development
 
